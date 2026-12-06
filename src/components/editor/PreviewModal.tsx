@@ -1,5 +1,6 @@
 'use client';
 import { useState, useEffect, useCallback } from 'react';
+import { X } from 'lucide-react';
 import type { Presentation, TextElement, ShapeElement, IconElement, TableElement, ChartElement } from '@/types/slide';
 import { SLIDE_WIDTH, SLIDE_HEIGHT } from '@/types/slide';
 import { t } from '@/lib/i18n';
@@ -198,7 +199,7 @@ export function PreviewModal({ presentation, startIndex, onClose }: Props) {
           title={t.preview_close}
           style={{ background: 'rgba(255,255,255,0.1)', border: 'none', borderRadius: 8, padding: '8px 16px', color: '#fff', cursor: 'pointer', marginLeft: 16 }}
         >
-          ✕ {t.preview_close.split(' ')[0]}
+          <X size={16} strokeWidth={1.5} aria-hidden="true" style={{ verticalAlign: '-3px', marginRight: 6 }} />{t.preview_close.split(' ')[0]}
         </button>
       </div>
     </div>

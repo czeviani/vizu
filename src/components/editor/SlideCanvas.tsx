@@ -278,7 +278,7 @@ export function SlideCanvas({
         borderRadius: 2,
         flexShrink: 0,
         outline: 'none',
-        border: isDragOver ? '2.5px dashed #3b82f6' : '2.5px solid transparent',
+        border: isDragOver ? '2.5px dashed var(--cz-focus)' : '2.5px solid transparent',
         transition: 'border-color 0.15s',
         cursor: isPanning ? 'grabbing' : isSpaceDown ? 'grab' : 'default',
       }}
@@ -320,7 +320,7 @@ export function SlideCanvas({
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            color: '#94a3b8',
+            color: 'var(--cz-fg-3)',
             fontSize: 18,
           }}
         >
@@ -336,17 +336,17 @@ export function SlideCanvas({
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            background: 'rgba(59,130,246,0.08)',
+            background: 'color-mix(in srgb, var(--cz-focus) 8%, transparent)',
             zIndex: 10000,
             pointerEvents: 'none',
           }}
         >
           <div
             style={{
-              background: 'rgba(59,130,246,0.9)',
-              color: '#fff',
+              background: 'var(--cz-solid)',
+              color: 'var(--cz-on-solid)',
               padding: '12px 24px',
-              borderRadius: 10,
+              borderRadius: 12,
               fontSize: 16,
               fontWeight: 600,
             }}
@@ -399,7 +399,7 @@ export function SlideCanvas({
               top: 0,
               width: 1,
               height: '100%',
-              background: '#3b82f6',
+              background: 'var(--cz-focus)',
               pointerEvents: 'none',
               zIndex: 9998,
             }}
@@ -413,7 +413,7 @@ export function SlideCanvas({
               left: 0,
               height: 1,
               width: '100%',
-              background: '#3b82f6',
+              background: 'var(--cz-focus)',
               pointerEvents: 'none',
               zIndex: 9998,
             }}
@@ -430,8 +430,8 @@ export function SlideCanvas({
             top: selectionBox.y,
             width: selectionBox.w,
             height: selectionBox.h,
-            border: '1.5px dashed #3b82f6',
-            background: 'rgba(59,130,246,0.08)',
+            border: '1.5px dashed var(--cz-focus)',
+            background: 'color-mix(in srgb, var(--cz-focus) 8%, transparent)',
             pointerEvents: 'none',
             zIndex: 9999,
           }}

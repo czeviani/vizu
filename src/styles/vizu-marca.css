@@ -1,0 +1,140 @@
+/*
+ * Vizu · camada da marca pessoal CZ (marca-softwares-pessoais v3.6, 06/12/2026).
+ * Carrega depois de globals.css, tokens.css e marca.css. Remapeia as variáveis antigas da
+ * interface (casca do editor) para os papéis --cz-*. Nenhuma cor nova: só tokens.
+ * Não toca no conteúdo dos slides: temas e modelos de apresentação continuam com as cores deles.
+ * Claro é o padrão; o escuro vem do seletor de tema do app (classe .rl-dark junto de data-theme).
+ */
+
+/* ---------- 1. Variáveis antigas apontando para os papéis (vale no claro e no escuro) ---------- */
+:root, [data-theme="dark"] {
+  /* Superfícies: fundo branco, cartão só com borda */
+  --bg: var(--cz-bg);
+  --surface: var(--cz-bg);
+  --surface-2: var(--cz-surface);
+  --border: var(--cz-line-2);
+  --border-strong: var(--cz-line);
+  --canvas-bg: var(--cz-surface);
+  --panel-bg: var(--cz-bg);
+  --hover: var(--cz-surface);
+
+  /* Texto */
+  --text: var(--cz-fg);
+  --text-2: var(--cz-fg-2);
+  --text-3: var(--cz-fg-3);
+  --text-secondary: var(--cz-fg-3);
+
+  /* Marca sem cor: o antigo violeta vira grafite */
+  --accent: var(--cz-solid);
+  --accent-soft: var(--cz-surface);
+  --accent-subtle: var(--cz-surface);
+  --accent-hover: var(--cz-fg);
+
+  /* Estado: verde, âmbar e vermelho só com rótulo. Azul não é estado: vira neutro */
+  --ok: var(--cz-ok-text);     --ok-soft: var(--cz-ok-bg);
+  --warn: var(--cz-warn-text); --warn-soft: var(--cz-warn-bg);
+  --bad: var(--cz-bad-text);   --bad-soft: var(--cz-bad-bg);
+  --info: var(--cz-fg-2);      --info-soft: var(--cz-surface);
+  --neutral-tag: var(--cz-fg-3); --neutral-soft: var(--cz-surface);
+
+  /* Forma: etiqueta 6, controle 8, cartão e modal 12 */
+  --r-xs: var(--rl-r-tag); --r-sm: var(--rl-r-ctrl); --r-md: var(--rl-r-card); --r-lg: var(--rl-r-card);
+
+  /* Sombra só em menu, dica, modal, folha e aviso */
+  --shadow-sm: none;
+  --shadow-md: var(--cz-shadow-1);
+  --shadow-lg: var(--cz-shadow-2);
+
+  /* Navegação lateral: clara, como o resto (sem faixa escura) */
+  --sidebar-bg: var(--cz-bg);
+  --sidebar-surface: var(--cz-surface);
+  --sidebar-border: var(--cz-line-2);
+  --sidebar-text: var(--cz-fg-3);
+  --sidebar-text-active: var(--cz-fg);
+  --sidebar-accent: var(--cz-fg);
+  --sidebar-accent-soft: var(--cz-surface);
+
+  --ease: var(--cz-ease-out);
+}
+[data-theme="light"] { color-scheme: light; }
+
+/* ---------- 2. Base: Inter, números tabulares, foco azul de 2 px ---------- */
+body {
+  background: var(--cz-bg);
+  color: var(--cz-fg-2);
+  font-family: var(--rl-font);
+}
+/* Números tabulares só na interface; o texto dos slides fica como o usuário definiu */
+aside, header, nav, table, .num, .btn, .tool-btn, .nav-item, .tag, .input, .select, .toast, .modal-box { font-variant-numeric: tabular-nums; }
+h1, h2, h3, h4 { color: var(--cz-fg); }
+:focus-visible { outline: 2px solid var(--cz-focus); outline-offset: 2px; }
+a:not([class]) { color: var(--cz-link); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+::selection { background: color-mix(in srgb, var(--cz-fg) 14%, transparent); color: inherit; }
+.sidebar-scroll::-webkit-scrollbar-thumb:hover { background: var(--cz-line); }
+
+/* Ícone de app: placa grafite, inicial branca e ponto */
+.vz-app-letra { font: 700 16px/1 var(--rl-font); letter-spacing: -0.02em; color: var(--cz-on-solid); }
+/* Assinatura "cz." só na entrada e no rodapé, uma cor, sem efeito */
+.vz-assinatura { display: block; height: 16px; width: auto; color: var(--cz-fg); margin: 4px 0 16px; }
+
+/* ---------- 3. Botões: um primário grafite por tela ---------- */
+.btn { border-radius: var(--rl-r-ctrl); font-weight: 600; transition: background-color var(--cz-dur-1) var(--cz-ease-out), border-color var(--cz-dur-1) var(--cz-ease-out), color var(--cz-dur-1) var(--cz-ease-out); }
+.btn-primary { background: var(--cz-solid); color: var(--cz-on-solid); border-color: var(--cz-solid); }
+.btn-primary:hover { filter: none; background: color-mix(in srgb, var(--cz-solid) 86%, var(--cz-bg)); }
+.btn-primary:active, .btn-ghost:active, .btn-danger:active { transform: none; }
+.btn-primary:active { background: color-mix(in srgb, var(--cz-solid) 76%, var(--cz-bg)); }
+.btn-ghost { border-color: var(--cz-line); color: var(--cz-fg); background: var(--cz-bg); }
+.btn-ghost:hover { background: var(--cz-surface); border-color: var(--cz-line); color: var(--cz-fg); }
+.btn-danger { background: var(--cz-bg); color: var(--cz-bad-text); border-color: var(--cz-line); }
+.btn-danger:hover { filter: none; background: var(--cz-bad-bg); }
+
+.tool-btn { border-radius: var(--rl-r-ctrl); transition: background-color var(--cz-dur-1) var(--cz-ease-out), color var(--cz-dur-1) var(--cz-ease-out); }
+.tool-btn:active:not(:disabled) { transform: none; }
+.tool-btn.active { background: var(--cz-surface); border-color: var(--cz-line); color: var(--cz-fg); }
+
+/* ---------- 4. Cartão: borda OU fundo, raio 12, sem sombra e sem salto ---------- */
+.card { background: var(--cz-bg); border: 1px solid var(--cz-line-2); border-radius: var(--rl-r-card); box-shadow: none; transition: border-color var(--cz-dur-1) var(--cz-ease-out); }
+.card.clickable:hover { transform: none; box-shadow: none; border-color: var(--cz-fg-3); }
+
+/* ---------- 5. Etiqueta: raio 6, cor só para estado ---------- */
+.tag { border-radius: var(--rl-r-tag); font-weight: 500; letter-spacing: 0; }
+.tag-accent, .tag-info, .tag-neutral { background: var(--cz-surface); color: var(--cz-fg-2); }
+
+/* ---------- 6. Campos: borda grafite e anel de foco ---------- */
+.input, .select { background: var(--cz-bg); border-color: var(--cz-line); color: var(--cz-fg); border-radius: var(--rl-r-ctrl); transition: border-color var(--cz-dur-1) var(--cz-ease-out); }
+.input:hover, .select:hover { border-color: color-mix(in srgb, var(--cz-fg) 35%, var(--cz-line)); }
+.input:focus, .select:focus { border-color: var(--cz-fg); box-shadow: none; }
+.input:focus-visible, .select:focus-visible { outline: 2px solid var(--cz-focus); outline-offset: 2px; }
+input[type="range"]::-webkit-slider-thumb { background: var(--cz-solid); transition: none; }
+input[type="range"]::-webkit-slider-thumb:hover { transform: none; }
+
+/* ---------- 7. Tema, navegação lateral e dica ---------- */
+.theme-toggle button { transition: color var(--cz-dur-1) var(--cz-ease-out), background-color var(--cz-dur-1) var(--cz-ease-out); }
+.theme-toggle button.active { background: var(--cz-surface); color: var(--cz-fg); box-shadow: none; }
+.nav-item { border-radius: var(--rl-r-ctrl); font-weight: var(--cz-fw-ui); color: var(--cz-fg-2); transition: background-color var(--cz-dur-1) var(--cz-ease-out), color var(--cz-dur-1) var(--cz-ease-out); }
+.nav-item:hover { color: var(--cz-fg); background: var(--cz-surface); }
+.nav-item.active { color: var(--cz-fg); background: var(--cz-surface); font-weight: 600; }
+.nav-item .nav-badge { background: transparent; color: var(--cz-fg-3); font-weight: 400; padding: 0; }
+.nav-item.active .nav-badge { background: transparent; color: var(--cz-fg-3); }
+[data-tip]::after { background: var(--cz-solid); color: var(--cz-on-solid); border-radius: var(--rl-r-tag); box-shadow: var(--cz-shadow-1); transition: opacity var(--cz-dur-1) var(--cz-ease-out), transform var(--cz-dur-1) var(--cz-ease-out); }
+
+/* ---------- 8. Carregando, aviso e modal ---------- */
+.skeleton { background: var(--cz-surface); animation: none; border-radius: var(--rl-r-ctrl); }
+@media (prefers-reduced-motion: no-preference) {
+  .skeleton { animation: vz-pulso 1.6s var(--cz-ease-out) infinite; }
+}
+@keyframes vz-pulso { 50% { opacity: 0.55; } }
+.toast { background: var(--cz-bg); color: var(--cz-fg); border: 1px solid var(--cz-line); border-radius: var(--rl-r-card); box-shadow: var(--cz-shadow-2); animation-duration: var(--cz-dur-2); animation-timing-function: var(--cz-ease-out); }
+.toast-ok, .toast-bad, .toast-info { background: var(--cz-bg); border-color: var(--cz-line); color: var(--cz-fg); }
+.toast svg { color: var(--cz-fg-3); flex: none; }
+.toast-ok svg { color: var(--cz-ok); }
+.toast-bad svg { color: var(--cz-bad); }
+.toast-progress { display: none; }
+.modal-backdrop { background: var(--cz-scrim); backdrop-filter: none; animation-duration: var(--cz-dur-2); }
+.modal-box { background: var(--cz-bg); border: 0; border-radius: var(--rl-r-card); box-shadow: var(--cz-shadow-2); animation-duration: var(--cz-dur-3); animation-timing-function: var(--cz-ease-out); }
+
+/* ---------- 9. Reduzir movimento: mudança instantânea ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

@@ -1,0 +1,268 @@
+/*
+ * Relay DS v4 — tokens (fonte única de cor, tipografia, espaço e impressão do v4).
+ * Valores vêm da proposta aprovada (PLANO_RELAY_DS_V4.md, seção 3.2).
+ * Contrastes em comentário: "calc." = calculado vs branco (#FFFFFF) pela fórmula WCAG;
+ * "prop." = número informado na proposta. Regra de uso em cada bloco.
+ * Único arquivo do v4 que pode conter hex de cor. Prefixo: --rl-
+ */
+
+/* ---------- 1. Base (claro) ---------- */
+:root {
+  /* Superfícies */
+  --rl-paper: #FFFFFF;        /* papel; cartão e corpo do relatório. calc. base */
+  --rl-bg: #FCFCFC;           /* fundo do app/página. Só fundo, nunca texto */
+  --rl-tonal: #F7F7F8;        /* cartão em fundo tonal (sem borda). Só fundo */
+  --rl-subtle: #F4F4F5;       /* faixa sutil e fundo de chip. Só fundo */
+  --rl-line-soft: #ECECEF;    /* divisória fina dentro de tabela. Só linha */
+  --rl-line: #DFDFE2;         /* linha de tabela, input e régua. Só linha */
+
+  /* Tintas (3 tons: título, corpo, meta) */
+  --rl-ink: #121216;          /* título. prop. 18,2:1 */
+  --rl-body: #2E2E35;         /* corpo. prop. 13,5:1 */
+  --rl-meta: #67676F;         /* meta, nota e fonte. prop. 5,6:1 (AA) */
+
+  /* Marca (azul). Gráfico e foco; texto só com --rl-brand-text */
+  --rl-brand: #2B7CEE;        /* gráfico e contorno de foco. calc. 4,0:1 — só gráfico (≥ 3:1) */
+  --rl-brand-text: #1F5AAD;   /* texto de marca (eyebrow, links). calc. 6,7:1 (AA) */
+  --rl-brand-bg: #E7F0FD;     /* linha recomendada de tabela. Só fundo */
+}
+
+/* ---------- 2. Farol (somente status: ok, atenção, perigo, sem dado) ---------- */
+:root {
+  /* OK / seguir */
+  --rl-ok: #25935F;           /* ponto e ícone; só gráfico/sinal. calc. 3,9:1 */
+  --rl-ok-text: #187248;      /* texto de status sobre --rl-ok-bg. calc. 5,9:1 (prop. 5,3:1 em #E4F6ED) */
+  --rl-ok-bg: #E4F6ED;        /* fundo de selo. Só fundo */
+
+  /* Atenção */
+  --rl-warn: #C2780A;         /* ponto e ícone; só gráfico/sinal. calc. 3,5:1 */
+  --rl-warn-text: #97520C;    /* texto de status. calc. 6,0:1 (prop. 5,3:1 em #FDF2D3) */
+  --rl-warn-bg: #FDF2D3;      /* fundo de selo. Só fundo */
+
+  /* Perigo / parar */
+  --rl-bad: #DC2828;          /* ponto e ícone; só gráfico/sinal. calc. 4,8:1 */
+  --rl-bad-text: #AD1F1F;     /* texto de status. calc. 7,0:1 (prop. 6,1:1 em #FDECEC) */
+  --rl-bad-bg: #FDECEC;       /* fundo de selo. Só fundo */
+
+  /* Sem dado */
+  --rl-nodata: #A1A1AA;       /* ponto cinza. calc. 2,6:1 — só contexto, nunca texto da conclusão */
+}
+
+/* ---------- 3. Dados (categóricas em ordem fixa, resto e referência) ---------- */
+:root {
+  /* 8 categóricas. Ordem fixa 1–8. Gráfico e marcador; texto de rótulo usa --rl-ink */
+  --rl-cat-1: #2B7CEE;        /* azul. calc. 4,0:1 */
+  --rl-cat-2: #0F766E;        /* teal. calc. 5,5:1 */
+  --rl-cat-3: #7B3F72;        /* ameixa. calc. 7,5:1 */
+  --rl-cat-4: #B7791F;        /* ocre. calc. 3,6:1 — só gráfico */
+  --rl-cat-5: #4C51BF;        /* índigo. calc. 6,5:1 */
+  --rl-cat-6: #B5532F;        /* terracota. calc. 5,0:1 */
+  --rl-cat-7: #5F8A6E;        /* sálvia. calc. 3,9:1 — só gráfico */
+  --rl-cat-8: #4F5664;        /* ardósia. calc. 7,4:1 */
+
+  /* Resto/contexto e referência (cinza). Nunca é a série que conta a história */
+  --rl-rest: #D4D4D8;         /* resto/contexto. Só barra e área de fundo do gráfico; calc. 1,5:1 */
+  --rl-ref: #A1A1AA;          /* referência (traço tracejado). calc. 2,6:1 — só traço, nunca texto */
+
+  /* Escala sequencial azul (6 passos, do claro ao escuro) */
+  --rl-seq-blue-1: #E7F0FD;
+  --rl-seq-blue-2: #B9D3F8;
+  --rl-seq-blue-3: #7FAEF3;
+  --rl-seq-blue-4: #2B7CEE;
+  --rl-seq-blue-5: #1F5AAD;
+  --rl-seq-blue-6: #163F7A;
+
+  /* Escala sequencial teal (6 passos) */
+  --rl-seq-teal-1: #EAF4F3;
+  --rl-seq-teal-2: #C3E1DD;
+  --rl-seq-teal-3: #8CC4BD;
+  --rl-seq-teal-4: #4E9F97;
+  --rl-seq-teal-5: #0F766E;
+  --rl-seq-teal-6: #0A4F4A;
+
+  /* Escala divergente terracota ↔ teal (7 passos, centro neutro) */
+  --rl-div-1: #B5532F;
+  --rl-div-2: #D88E6E;
+  --rl-div-3: #F0CDBD;
+  --rl-div-4: #F4F4F5;
+  --rl-div-5: #BFDFDB;
+  --rl-div-6: #5FA8A0;
+  --rl-div-7: #0F766E;
+}
+
+/* ---------- 4. Atos (cor do ato por data-act; nunca farol) ---------- */
+/* --rl-act: barra, filete e série de destaque (gráfico). Só não-texto
+   --rl-act-text: eyebrow e texto de ato sobre claro (≥ 4,5:1)
+   --rl-act-dk: cor do número e do eyebrow na porta escura (ver seção 6)
+   --rl-act-print: cor de fallback de impressão (porta tonal no PDF) */
+[data-act="1"] { /* Entender — ardósia */
+  --rl-act: #4F5664;          /* calc. 7,4:1 */
+  --rl-act-text: #4F5664;     /* calc. 7,4:1 (AA) */
+  --rl-act-dk: #A3AAB8;       /* calc. 8,0:1 no escuro */
+  --rl-act-print: #4F5664;
+}
+[data-act="2"] { /* Avaliar — azul */
+  --rl-act: #2B7CEE;          /* calc. 4,0:1 — só não-texto */
+  --rl-act-text: #1F5AAD;     /* calc. 6,7:1 (AA) */
+  --rl-act-dk: #6AA5F5;       /* calc. 7,4:1 no escuro */
+  --rl-act-print: #1F5AAD;
+}
+[data-act="3"] { /* Projetar — teal */
+  --rl-act: #0F766E;          /* calc. 5,5:1 */
+  --rl-act-text: #0F766E;     /* calc. 5,5:1 (AA) */
+  --rl-act-dk: #3FB8A9;       /* calc. 7,7:1 no escuro */
+  --rl-act-print: #0F766E;
+}
+[data-act="4"] { /* Decidir — ameixa */
+  --rl-act: #7B3F72;          /* calc. 7,5:1 */
+  --rl-act-text: #7B3F72;     /* calc. 7,5:1 (AA) */
+  --rl-act-dk: #C48BBC;       /* calc. 6,9:1 no escuro */
+  --rl-act-print: #7B3F72;
+}
+
+/* ---------- 5. Tipografia, espaço e raios (tela) ---------- */
+:root {
+  --rl-font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+  /* Tamanho / altura de linha (px). Tela */
+  --rl-fs-eyebrow: 12px;  --rl-lh-eyebrow: 16px;  --rl-ls-eyebrow: 0.08em;   /* 600, caixa alta, única caixa alta */
+  --rl-fs-h1: 44px;       --rl-lh-h1: 50px;       --rl-ls-h1: -0.025em;      /* 700 */
+  --rl-fs-h2: 26px;       --rl-lh-h2: 34px;       --rl-ls-h2: -0.01em;       /* 650 */
+  --rl-fs-h3: 17px;       --rl-lh-h3: 26px;       --rl-ls-h3: 0;             /* 600 */
+  --rl-fs-lead: 19px;     --rl-lh-lead: 30px;                                /* BLUF */
+  --rl-fs-body: 16px;     --rl-lh-body: 26px;                                /* corpo */
+  --rl-fs-hero: 44px;     --rl-lh-hero: 48px;                                /* número herói, 700 tabular */
+  --rl-fs-kpi: 30px;      --rl-lh-kpi: 36px;                                 /* KPI, 600 tabular */
+  --rl-fs-label: 13px;    --rl-lh-label: 18px;                               /* rótulo */
+  --rl-fs-note: 13px;     --rl-lh-note: 20px;                                /* nota e fonte */
+  --rl-fs-micro: 11px;    --rl-lh-micro: 14px;                               /* mínimo absoluto */
+
+  --rl-fw-title: 700;
+  --rl-fw-h2: 650;
+  --rl-fw-strong: 600;
+  --rl-fw-body: 400;
+
+  /* Espaço (base 4 px) */
+  --rl-s-1: 4px;  --rl-s-2: 8px;  --rl-s-3: 12px; --rl-s-4: 16px;
+  --rl-s-5: 20px; --rl-s-6: 24px; --rl-s-8: 32px; --rl-s-12: 48px; --rl-s-18: 72px;
+  --rl-gap-section: 72px;     /* entre seções */
+  --rl-gap-block: 24px;       /* entre blocos */
+  --rl-gap-inner: 12px;       /* dentro do bloco (8–12) */
+
+  /* Larguras e medida */
+  --rl-w-text: 720px;         /* coluna de texto */
+  --rl-w-fig: 1080px;         /* figura */
+  --rl-measure: 72ch;         /* medida de linha: 65–75 caracteres */
+
+  /* Raios: etiqueta 6, controle 8, cartão 12 */
+  --rl-r-tag: 6px;
+  --rl-r-ctrl: 8px;
+  --rl-r-card: 12px;
+
+  /* Movimento: porta 450 ms, 16 px de subida (desligado com reduced-motion em report.css) */
+  --rl-motion-door: 450ms;
+  --rl-motion-lift: 16px;
+}
+
+/* ---------- 6. Modo escuro (somente porta de ato, variante 4 híbrida) ---------- */
+/* Aplicado por classe .rl-dark no elemento da porta. Contrastes calc. contra #111318. */
+.rl-dark {
+  --rl-bg: #111318;           /* fundo. Só fundo */
+  --rl-paper: #1A1D24;        /* superfície. Só fundo */
+  --rl-tonal: #1A1D24;
+  --rl-line: #2A2E37;         /* só linha */
+  --rl-line-soft: #2A2E37;
+  --rl-ink: #F2F3F5;          /* título. calc. 16,7:1 */
+  --rl-body: #C9CCD3;         /* corpo. calc. 11,6:1 */
+  --rl-meta: #9097A3;         /* meta. calc. 6,3:1 */
+  --rl-brand-text: #6AA5F5;   /* texto de marca no escuro. calc. 7,4:1 */
+  --rl-rest: #3A3F4A;         /* resto/contexto. calc. 1,8:1 — só série de contexto, nunca texto */
+
+  --rl-cat-1: #6AA5F5;        /* azul. calc. 7,4:1 */
+  --rl-cat-2: #3FB8A9;        /* teal. calc. 7,7:1 */
+  --rl-cat-3: #C48BBC;        /* ameixa. calc. 6,9:1 */
+  --rl-cat-4: #E0A84A;        /* ocre. calc. 8,7:1 */
+  --rl-cat-5: #9599F2;        /* índigo. calc. 7,2:1 */
+  --rl-cat-6: #E2896A;        /* terracota. calc. 7,1:1 */
+  --rl-cat-7: #8DBB9C;        /* sálvia. calc. 8,6:1 */
+  --rl-cat-8: #A3AAB8;        /* ardósia. calc. 8,0:1 */
+}
+/* Ato no escuro: usa a cor escura do ato em número, eyebrow e filete */
+.rl-dark[data-act="1"] { --rl-act: var(--rl-act-dk); --rl-act-text: var(--rl-act-dk); }
+.rl-dark[data-act="2"] { --rl-act: var(--rl-act-dk); --rl-act-text: var(--rl-act-dk); }
+.rl-dark[data-act="3"] { --rl-act: var(--rl-act-dk); --rl-act-text: var(--rl-act-dk); }
+.rl-dark[data-act="4"] { --rl-act: var(--rl-act-dk); --rl-act-text: var(--rl-act-dk); }
+
+/* ---------- 7. Variação ≤ 760 px (mobile): troca só valores de token ---------- */
+@media (max-width: 760px) {
+  :root {
+    --rl-fs-eyebrow: 11px;  --rl-lh-eyebrow: 16px;
+    --rl-fs-h1: 32px;       --rl-lh-h1: 38px;
+    --rl-fs-h2: 22px;       --rl-lh-h2: 30px;
+    --rl-fs-h3: 16px;       --rl-lh-h3: 24px;
+    --rl-fs-lead: 17px;     --rl-lh-lead: 27px;
+    --rl-fs-body: 16px;     --rl-lh-body: 25px;
+    --rl-fs-hero: 34px;     --rl-lh-hero: 38px;
+    --rl-fs-kpi: 26px;      --rl-lh-kpi: 32px;
+
+    --rl-gap-section: 48px;
+    --rl-gap-block: 20px;
+    --rl-w-text: 100%;
+  }
+}
+
+/* ---------- 8. Impressão (A4). Tamanhos em pt; margens em mm ---------- */
+@media print {
+  :root {
+    --rl-fs-eyebrow: 7.5pt;   --rl-lh-eyebrow: 10pt;
+    --rl-fs-h1: 28pt;         --rl-lh-h1: 32pt;
+    --rl-fs-h2: 16pt;         --rl-lh-h2: 21pt;
+    --rl-fs-h3: 11.5pt;       --rl-lh-h3: 16pt;
+    --rl-fs-lead: 12pt;       --rl-lh-lead: 18pt;
+    --rl-fs-body: 10.5pt;     --rl-lh-body: 16pt;
+    --rl-fs-hero: 26pt;       --rl-lh-hero: 30pt;
+    --rl-fs-kpi: 20pt;        --rl-lh-kpi: 24pt;
+    --rl-fs-label: 8.5pt;     --rl-lh-label: 12pt;
+    --rl-fs-note: 8pt;        --rl-lh-note: 12pt;
+    --rl-fs-micro: 7.5pt;     --rl-lh-micro: 10pt;
+
+    /* Margens da página A4 */
+    --rl-print-margin-top: 16mm;
+    --rl-print-margin-x: 18mm;
+    --rl-print-margin-bottom: 20mm;
+    --rl-print-gap-section: 18mm;
+    --rl-print-gap-block: 6mm;
+
+    /* Porta de ato no PDF: fundo tonal, sem escuro */
+    --rl-door-print: #F7F7F8;   /* fundo da porta. Texto sobre ele usa --rl-ink (calc. 17,5:1) */
+
+    --rl-gap-section: 18mm;
+    --rl-gap-block: 6mm;
+    --rl-w-text: 100%;
+  }
+  /* Sem modo escuro no PDF: a porta vira claro. Valores claros repetidos aqui. */
+  .rl-dark {
+    --rl-bg: #FCFCFC;
+    --rl-paper: #FFFFFF;
+    --rl-tonal: #F7F7F8;
+    --rl-line: #DFDFE2;
+    --rl-line-soft: #ECECEF;
+    --rl-ink: #121216;
+    --rl-body: #2E2E35;
+    --rl-meta: #67676F;
+    --rl-brand-text: #1F5AAD;
+    --rl-rest: #D4D4D8;
+    --rl-cat-1: #2B7CEE;
+    --rl-cat-2: #0F766E;
+    --rl-cat-3: #7B3F72;
+    --rl-cat-4: #B7791F;
+    --rl-cat-5: #4C51BF;
+    --rl-cat-6: #B5532F;
+    --rl-cat-7: #5F8A6E;
+    --rl-cat-8: #4F5664;
+  }
+  .rl-dark[data-act="1"], .rl-dark[data-act="2"], .rl-dark[data-act="3"], .rl-dark[data-act="4"] {
+    --rl-act: var(--rl-act-print);
+    --rl-act-text: var(--rl-act-print);
+  }
+}

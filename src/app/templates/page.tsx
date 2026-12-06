@@ -124,6 +124,7 @@ function ThemeToggle() {
     localStorage.setItem('vizu-theme', next);
     const dark = next === 'dark' || (next === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
     document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+    document.documentElement.classList.toggle('rl-dark', dark);
     document.documentElement.setAttribute('data-theme-pref', next);
     document.dispatchEvent(new CustomEvent('themechange', { detail: { dark } }));
   };
@@ -750,21 +751,18 @@ export default function TemplatesPage() {
             <div style={{
               width: 36,
               height: 36,
-              borderRadius: 10,
-              background: 'var(--sidebar-accent)',
+              borderRadius: '22.37%',
+              background: 'var(--cz-solid)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
               flexShrink: 0,
             }}>
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                <rect x="2" y="3" width="20" height="14" rx="2"/>
-                <path d="M8 21h8M12 17v4"/>
-              </svg>
+              <span className="vz-app-letra" style={{ fontSize: 16 }} aria-hidden="true">V.</span>
             </div>
             {!sidebarCollapsed && (
               <div style={{ overflow: 'hidden', flexShrink: 1, minWidth: 0 }}>
-                <div style={{ fontWeight: 800, fontSize: 16, color: 'var(--sidebar-text-active)', letterSpacing: '-0.02em', lineHeight: 1, whiteSpace: 'nowrap' }}>
+                <div style={{ fontWeight: 650, fontSize: 16, color: 'var(--sidebar-text-active)', letterSpacing: '-0.02em', lineHeight: 1, whiteSpace: 'nowrap' }}>
                   Vizu
                 </div>
                 <div style={{ fontSize: 11, color: 'var(--sidebar-text)', marginTop: 2, whiteSpace: 'nowrap' }}>Editor de slides</div>

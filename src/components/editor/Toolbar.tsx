@@ -82,6 +82,7 @@ function ThemeToggle() {
     localStorage.setItem('vizu-theme', next);
     const dark = next === 'dark' || (next === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
     document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+    document.documentElement.classList.toggle('rl-dark', dark);
     document.documentElement.setAttribute('data-theme-pref', next);
     document.dispatchEvent(new CustomEvent('themechange', { detail: { dark } }));
   };
@@ -429,18 +430,15 @@ export function Toolbar({
         <div style={{
           width: 28,
           height: 28,
-          borderRadius: 8,
-          background: 'var(--accent)',
+          borderRadius: '22.37%',
+          background: 'var(--cz-solid)',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
           flexShrink: 0,
           marginRight: 6,
         }}>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-            <rect x="2" y="3" width="20" height="14" rx="2"/>
-            <path d="M8 21h8M12 17v4"/>
-          </svg>
+          <span className="vz-app-letra" style={{ fontSize: 12 }} aria-hidden="true">V.</span>
         </div>
 
         {/* Title (editable inline) */}

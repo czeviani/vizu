@@ -450,7 +450,7 @@ export default function EditorPage({ params }: { params: Promise<{ id: string }>
     return (
       <div style={{ height: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column', gap: 16, background: 'var(--bg)', color: 'var(--text)' }}>
         <p>{t.not_found}</p>
-        <button onClick={() => router.push('/')} style={{ padding: '8px 20px', background: 'var(--accent)', color: '#fff', border: 'none', borderRadius: 8, cursor: 'pointer' }}>
+        <button onClick={() => router.push('/')} style={{ padding: '8px 20px', background: 'var(--cz-solid)', color: 'var(--cz-on-solid)', border: 'none', borderRadius: 8, cursor: 'pointer' }}>
           {t.go_home}
         </button>
       </div>
